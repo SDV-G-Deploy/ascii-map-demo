@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -63,11 +65,11 @@ private val darkPalette = Palette(
 )
 
 private val amberPalette = Palette(
-    background = Color(0xFF1B1408),
-    foreground = Color(0xFFFFD38A),
-    buttonBg = Color(0xFF382A11),
-    buttonFg = Color(0xFFFFE4B8),
-    accent = Color(0xFFFFB347)
+    background = Color(0xFF2E2516),
+    foreground = Color(0xFFFFE7C4),
+    buttonBg = Color(0xFF6B5230),
+    buttonFg = Color(0xFFFFF1D9),
+    accent = Color(0xFFFFC46B)
 )
 
 private val mapRows = listOf(
@@ -87,7 +89,7 @@ private val mapRows = listOf(
 
 @Composable
 fun AsciiMapApp() {
-    var theme by remember { mutableStateOf(MapTheme.Dark) }
+    var theme by remember { mutableStateOf(MapTheme.Amber) }
     var playerX by remember { mutableIntStateOf(1) }
     var playerY by remember { mutableIntStateOf(1) }
 
@@ -122,7 +124,8 @@ fun AsciiMapApp() {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .systemBarsPadding()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Row(
@@ -148,7 +151,7 @@ fun AsciiMapApp() {
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             Text(
                 text = renderedMap,
@@ -162,12 +165,17 @@ fun AsciiMapApp() {
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f)
+                    .padding(horizontal = 4.dp)
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
             DirectionControls(
                 palette = palette,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(bottom = 10.dp),
                 onUp = { tryMove(0, -1) },
                 onDown = { tryMove(0, 1) },
                 onLeft = { tryMove(-1, 0) },
@@ -180,6 +188,7 @@ fun AsciiMapApp() {
 @Composable
 fun DirectionControls(
     palette: Palette,
+    modifier: Modifier = Modifier,
     onUp: () -> Unit,
     onDown: () -> Unit,
     onLeft: () -> Unit,
@@ -190,22 +199,25 @@ fun DirectionControls(
         contentColor = palette.buttonFg
     )
 
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Button(onClick = onUp, colors = buttonColors, modifier = Modifier.width(96.dp)) {
+    Column(
+        modifier = modifier,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Button(onClick = onUp, colors = buttonColors, modifier = Modifier.width(112.dp)) {
             Text("Up")
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(10.dp))
         Row(horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = onLeft, colors = buttonColors, modifier = Modifier.width(96.dp)) {
+            Button(onClick = onLeft, colors = buttonColors, modifier = Modifier.width(112.dp)) {
                 Text("Left")
             }
-            Spacer(modifier = Modifier.width(8.dp))
-            Button(onClick = onRight, colors = buttonColors, modifier = Modifier.width(96.dp)) {
+            Spacer(modifier = Modifier.width(10.dp))
+            Button(onClick = onRight, colors = buttonColors, modifier = Modifier.width(112.dp)) {
                 Text("Right")
             }
         }
-        Spacer(modifier = Modifier.height(8.dp))
-        Button(onClick = onDown, colors = buttonColors, modifier = Modifier.width(96.dp)) {
+        Spacer(modifier = Modifier.height(10.dp))
+        Button(onClick = onDown, colors = buttonColors, modifier = Modifier.width(112.dp)) {
             Text("Down")
         }
     }
